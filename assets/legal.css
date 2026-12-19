@@ -16,4 +16,3 @@ strong{font-weight:400;color:var(--paper)}
 .lead{font:200 22px/1.45 Newsreader,Georgia,serif;font-variation-settings:"opsz" 72;color:var(--paper)}
 .small{margin-top:48px;font-size:12px;color:var(--muted)}
 .todo{background:rgba(230,201,143,.18);color:var(--light);padding:0 4px;border-radius:3px}
-#nl-badge-frame{display:none!important}
