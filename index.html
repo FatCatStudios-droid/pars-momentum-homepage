@@ -164,10 +164,11 @@ footer .mark{width:18px;height:18px;opacity:.5}
 .mini .tm{font:400 11px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* NACH OBEN */
-.totop{position:fixed;right:clamp(16px,3vw,32px);bottom:16px;z-index:31;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(21,21,20,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--paper);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .4s,transform .4s,border-color .3s,bottom .45s cubic-bezier(.2,.8,.2,1)}
-.totop.on{opacity:1;pointer-events:auto;transform:none}
-.totop:hover{border-color:var(--light);color:var(--light)}
-.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.totop{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,32px);z-index:31;width:48px;height:48px;border-radius:50%;border:1px solid rgba(236,235,230,.35);background:rgba(12,12,11,.88);color:var(--paper);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s,background .2s,bottom .45s cubic-bezier(.2,.8,.2,1)}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:#2a2a28}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body.menu-open .totop{opacity:0;visibility:hidden}
 .veil{position:fixed;inset:0;z-index:50;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .veil.on{opacity:1}
 @media (max-width:860px){.mini.on~.totop{bottom:84px}}
@@ -388,7 +389,7 @@ footer .mark{width:18px;height:18px;opacity:.5}
   <span class="tm" id="miniTm"></span>
 </div>
 
-<button class="totop" id="totop" aria-label="Nach oben / Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button class="totop" id="totop" aria-label="Nach oben / Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v15"/></svg></button>
 <div class="veil" id="veil" aria-hidden="true"></div>
 
 <audio id="audio" preload="none"></audio>
@@ -411,7 +412,7 @@ $('#lang').onclick=()=>setLang(document.documentElement.dataset.lang==='en'?'de'
 
 // nach oben: kurze Strecke sanft scrollen, lange Strecke ueber Schwarz blenden
 const totop=$('#totop'), veil=$('#veil');
-addEventListener('scroll',()=>totop.classList.toggle('on',scrollY>innerHeight*.8),{passive:true});
+addEventListener('scroll',()=>totop.classList.toggle('on',scrollY>innerHeight*1.2),{passive:true});
 totop.onclick=()=>{
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(scrollY<=innerHeight*1.5&&!reduce){scrollTo({top:0,behavior:'smooth'});return}
