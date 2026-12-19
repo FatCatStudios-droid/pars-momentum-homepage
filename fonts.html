@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schrift-Vergleich</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Newsreader:opsz,wght@6..72,200..300&family=Source+Serif+4:opsz,wght@8..60,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0c0b;color:#ecebe6;font:300 15px/1.6 Montserrat,sans-serif;padding:48px clamp(16px,5vw,72px) 100px}
+h1{font:400 12px Montserrat;letter-spacing:.32em;text-transform:uppercase;color:#9b9a94;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#151514;border:1px solid rgba(236,235,230,.08)}
+.hero{position:relative;height:250px;background:url(assets/img/duo-1.jpg) center 28%/cover;filter:grayscale(1);display:flex;flex-direction:column;justify-content:flex-end;padding:24px 28px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(12,12,11,.9))}
+.hero>*{position:relative}
+.hero .t{font:300 40px/.95 Montserrat;letter-spacing:.14em}
+.hero .tag{font-size:22px;margin-top:12px}
+.body{padding:28px}
+.lead{font-size:27px;line-height:1.3;margin-bottom:22px}
+.q{font-size:21px;line-height:1.4;color:#cfcdc7;border-left:1px solid #e6c98f;padding-left:16px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;padding:16px 28px;border-top:1px solid rgba(236,235,230,.08);font:400 11px Montserrat;letter-spacing:.22em;text-transform:uppercase;color:#9b9a94}
+.lab b{color:#e6c98f;font-weight:400}
+.f0{font-family:"Cormorant Garamond";font-style:italic;font-weight:300}
+.f1{font-family:"Cormorant Garamond";font-weight:300}
+.f2{font-family:Newsreader;font-weight:300}
+.n1{font-family:Newsreader;font-weight:300;font-optical-sizing:auto}
+.n2{font-family:Newsreader;font-weight:200;font-optical-sizing:auto}
+.n3{font-family:Newsreader;font-weight:200;font-variation-settings:"opsz" 72}
+.n4{font-family:Newsreader;font-weight:200;font-variation-settings:"opsz" 72;letter-spacing:.01em;color:#dcdad4}
+.f3{font-family:"Source Serif 4";font-weight:300}
+.f4{font-family:Montserrat;font-weight:300}
+.f4.lead{font-size:23px;letter-spacing:.01em}.f4.q{font-size:17px}.f4.tag{font-size:18px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<h1>Pars Momentum · Newsreader – feinere Abstufungen</h1>
+<div class="grid" id="g"></div>
+<script>
+const opts=[
+ ['n1','2','Newsreader Light (bisher)'],
+ ['n2','2a','Newsreader ExtraLight'],
+ ['n3','2b','ExtraLight, Display-Schnitt (feinste Linien)'],
+ ['n4','2c','wie 2b, minimal gesperrt & leicht zurückgenommen'],
+];
+document.getElementById('g').innerHTML=opts.map(([c,n,name])=>`
+<div class="card">
+  <div class="hero"><div class="t">PARS<br>MOMENTUM</div><div class="tag ${c}">In the moment of the present.</div></div>
+  <div class="body">
+    <p class="lead ${c}">Two musicians, one unique sonic cosmos.</p>
+    <p class="q ${c}">Fragile beauty, playful lightness and cinematic sound storms — a cinema for the ears.</p>
+  </div>
+  <div class="lab"><span>${name}</span><b>${n}</b></div>
+</div>`).join('');
+</script>
+</body>
+</html>

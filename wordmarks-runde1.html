@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schriftzug-Entwürfe</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0b;--paper:#ecebe6;--muted:#9b9a94;--line:rgba(236,235,230,.12);--light:#e6c98f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:300 15px/1.6 Montserrat,sans-serif;padding:56px clamp(16px,5vw,72px) 120px}
+.intro{max-width:760px;margin-bottom:64px}
+.intro h1{font:300 13px Montserrat;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.intro p{font:italic 300 22px/1.45 "Cormorant Garamond",serif}
+.v{border-top:1px solid var(--line);padding:56px 0 64px}
+.head{display:flex;gap:18px;align-items:baseline;margin-bottom:8px}
+.head b{font:400 11px Montserrat;letter-spacing:.3em;color:var(--light)}
+.head h2{font:400 14px Montserrat;letter-spacing:.24em;text-transform:uppercase}
+.why{color:var(--muted);max-width:640px;margin-bottom:36px}
+.stage{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.box{display:grid;place-items:center;min-height:300px;padding:40px 24px;overflow:hidden}
+.dark{background:#151514}
+.lightbg{background:var(--paper);color:var(--ink)}
+.photo{background:url(assets/img/duo-1.jpg) center 30%/cover;position:relative;color:var(--paper)}
+.photo::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.photo>*{position:relative}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.side .box{min-height:143px}
+.nav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:#151514;padding:18px 24px;min-height:0;font:400 10px Montserrat;letter-spacing:.24em;color:var(--muted)}
+@media(max-width:800px){.stage{grid-template-columns:1fr}}
+
+/* ---------- shared ring ---------- */
+.ring{display:inline-block;height:.7em;width:.7em;vertical-align:baseline}
+.ring svg{display:block;width:100%;height:100%;fill:currentColor}
+
+/* ---------- A  ECLIPSE ---------- */
+.A{font:300 1em/1 Montserrat;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;margin-right:-.34em}
+.A .ring{margin-right:.34em;width:.72em;height:.72em;vertical-align:-.01em}
+
+/* ---------- B  DUETT ---------- */
+.B{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1}
+.B .p{font:italic 300 1.05em/1 "Cormorant Garamond",serif;letter-spacing:.02em;margin:0 0 -.18em .04em}
+.B .m{font:200 1em/1 Montserrat;letter-spacing:.3em;margin-right:-.3em}
+
+/* ---------- C  MOMENT ---------- */
+.C{display:flex;align-items:center;gap:.6em;font:300 1em/1 Montserrat;letter-spacing:.34em;white-space:nowrap}
+.C .w{margin-right:-.34em}
+.C .str{display:flex;align-items:center;width:2.6em;position:relative}
+.C .str::before{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.C .str .ring{position:absolute;left:58%;width:.56em;height:.56em;transform:translate(-50%,0);top:calc(50% - .28em)}
+.C .str .ring svg{fill:var(--light)}
+.lightbg .C .str .ring svg{fill:#a67c2e}
+
+/* ---------- D  BLOCK ---------- */
+.D{display:flex;align-items:center;gap:.42em}
+.D .ring{width:2.06em;height:2.06em;flex:none}
+.D svg.t{display:block;height:2.06em;width:auto;overflow:visible}
+.D svg.t text{fill:currentColor;font-family:Montserrat}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- euer Original-Logo (vermessen): Loch r 33.4, nach rechts versetzt -->
+    <symbol id="logo" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0zM29.7 48.4a33.4 33.4 0 1 0 66.8 0a33.4 33.4 0 1 0-66.8 0z"/></symbol>
+    <!-- schlanke Variante für den Schriftzug: gleiche Geste, Strichstärke passend zu Montserrat Light -->
+    <symbol id="slim" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0zM15 50a42 42 0 1 0 84 0a42 42 0 1 0-84 0z"/></symbol>
+  </defs>
+</svg>
+
+<div class="intro">
+  <h1>Pars Momentum · Schriftzug-Entwürfe</h1>
+  <p>Vier Richtungen, alle aus eurem Ring-Logo und der Flyer-Typografie abgeleitet. Jeweils groß auf dunkel, auf Foto, auf hell – und klein in der Navigation.</p>
+</div>
+
+<template id="A"><span class="A">Pars M<span class="ring"><svg><use href="#slim"/></svg></span>mentum</span></template>
+<template id="B"><span class="B"><span class="p">pars</span><span class="m">MOMENTUM</span></span></template>
+<template id="C"><span class="C"><span class="w">PARS</span><span class="str"><span class="ring"><svg><use href="#logo"/></svg></span></span><span class="w">MOMENTUM</span></span></template>
+<template id="D"><span class="D"><span class="ring"><svg><use href="#logo"/></svg></span><svg class="t" viewBox="0 0 520 206"><text x="2" y="72" font-size="72" font-weight="300" textLength="516" lengthAdjust="spacing">PARS</text><text x="0" y="162" font-size="72" font-weight="300" textLength="520" lengthAdjust="spacing">MOMENTUM</text><text x="3" y="204" font-size="20" font-weight="400" textLength="514" lengthAdjust="spacing" opacity=".55">CELLO · GUITAR</text></svg></span></template>
+
+<section class="v" data-t="A" data-sizes="42,22,22,13">
+  <div class="head"><b>A</b><h2>Eclipse</h2></div>
+  <p class="why">Eine Zeile, weit gesperrt wie auf dem Flyer. Das erste O in MOMENTUM ist eine schlanke Version eures Rings: Der Moment steckt mitten im Wort. Ruhig und elegant, funktioniert als eigenständiges Logo.</p>
+</section>
+
+<section class="v" data-t="B" data-sizes="64,34,34,18">
+  <div class="head"><b>B</b><h2>Duett</h2></div>
+  <p class="why">Zwei Stimmen, zwei Schriften: „pars“ als warme, kursive Serife (Cello), MOMENTUM als feine, präzise Grotesk (Gitarre). Sie überlappen leicht – wie zwei Musiker, die sich blind verstehen.</p>
+</section>
+
+<section class="v" data-t="C" data-sizes="34,18,18,11">
+  <div class="head"><b>C</b><h2>Moment</h2></div>
+  <p class="why">Eine Haarlinie zwischen den Wörtern – eine Saite, eine Zeitachse – und darauf euer Ring als der eine Punkt im Jetzt. Der einzige Farbakzent der Seite (warmes Bühnenlicht) sitzt genau dort.</p>
+</section>
+
+<section class="v" data-t="D" data-sizes="44,22,22,13">
+  <div class="head"><b>D</b><h2>Block</h2></div>
+  <p class="why">Die Weiterentwicklung des Flyers: PARS und MOMENTUM exakt auf eine Breite gesetzt, der volle Ring daneben als Siegel. Am stärksten als Stempel, Plakat-Absender, CD-Rücken oder Social-Media-Avatar.</p>
+</section>
+
+<script>
+document.querySelectorAll('section.v').forEach(s=>{
+  const t=document.getElementById(s.dataset.t).innerHTML,[a,b,c,n]=s.dataset.sizes.split(',');
+  s.insertAdjacentHTML('beforeend',`
+  <div class="stage">
+    <div class="box dark" style="font-size:${a}px">${t}</div>
+    <div class="side">
+      <div class="box photo" style="font-size:${b}px">${t}</div>
+      <div class="box lightbg" style="font-size:${c}px">${t}</div>
+    </div>
+    <div class="box nav"><span style="font-size:${n}px;color:var(--paper);display:flex">${t}</span><span>ABOUT &nbsp; MUSIC &nbsp; LIVE &nbsp; BOOKING</span></div>
+  </div>`);
+});
+</script>
+</body>
+</html>

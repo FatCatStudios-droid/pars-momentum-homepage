@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARS MOMENTUM — Cello &amp; Guitar Duo</title>
+<meta name="description" content="Pars Momentum – Christof Unterberger (cello) and Christian Heidenbauer (guitar). Minimal music, neoclassical, ambient and improvisation.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PARS MOMENTUM — Cello &amp; Guitar Duo">
+<meta property="og:description" content="Two musicians, one unique sonic cosmos. Minimal music, neoclassical, ambient and improvisation.">
+<meta property="og:image" content="https://www.parsmomentum.com/assets/img/og.jpg">
+<meta property="og:url" content="https://www.parsmomentum.com/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#0c0c0b; --ink-2:#151514; --ink-3:#1f1f1d;
+  --paper:#ecebe6; --muted:#9b9a94; --faint:#5b5a56; --line:rgba(236,235,230,.12);
+  --light:#e6c98f; /* the one warm spotlight */
+  --sans:"Montserrat",system-ui,sans-serif; --serif:"Newsreader",Georgia,serif;
+  --pad:clamp(16px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:300 16px/1.75 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+html[data-lang=en] [lang=de]:not(html),html[data-lang=de] [lang=en]:not(html){display:none!important}
+
+.label{font:400 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif)}
+/* feinster Display-Schnitt für große Serifen-Texte */
+.hero .tag,.lead,.motto em,.note,.band blockquote{font-variation-settings:"opsz" 72}
+section{padding:clamp(80px,12vw,160px) var(--pad)}
+.wrap{max-width:1200px;margin:0 auto}
+h2{font:300 clamp(28px,4vw,44px)/1.15 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin:18px 0 40px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);transition:padding .4s}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:rgba(12,12,11,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:opacity .4s}
+nav.solid{padding-block:14px}
+nav.solid::before{opacity:1}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 13px/1 var(--sans);letter-spacing:.3em}
+.mark{fill:currentColor;display:block}
+.brand .mark{width:22px;height:22px}
+.links{display:flex;gap:28px;align-items:center}
+.links a{font:400 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--paper)}
+.lang{background:none;border:1px solid var(--line);color:var(--paper);font:400 10px/1 var(--sans);letter-spacing:.2em;padding:7px 9px;cursor:pointer;border-radius:20px}
+.menu{display:none;background:none;border:0;color:var(--paper);font:400 11px var(--sans);letter-spacing:.24em;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:end start;padding:0 var(--pad) clamp(48px,9vh,110px);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:grayscale(1) contrast(1.05) brightness(.62);transform:scale(1.06);animation:drift 24s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,11,.55),transparent 30%,transparent 50%,var(--ink) 100%)}
+.hero-inner{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto}
+.hero h1{font:300 clamp(44px,9.5vw,140px)/.95 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hero .tag{font:italic 200 clamp(20px,2.3vw,28px)/1.35 var(--serif);color:var(--light);margin:22px 0 32px}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:15px 26px;border:1px solid rgba(236,235,230,.4);border-radius:40px;font:400 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;background:none;color:var(--paper);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cta:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cta.ghost{border-color:transparent;padding-inline:8px}
+.cta.ghost:hover{background:none;color:var(--light)}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .label{color:#c2c0b9}
+
+/* ABOUT */
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.lead{font:200 clamp(22px,2.3vw,30px)/1.4 var(--serif)}
+.about p+p{margin-top:1.2em}
+.about .body{color:#cfcdc7;max-width:520px}
+.about figure img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+figcaption{font:400 10px/1 var(--sans);letter-spacing:.2em;color:var(--faint);margin-top:12px;text-align:right}
+.motto{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.motto em{font:italic 200 23px var(--serif);color:var(--light)}
+
+/* MUSIC */
+.music{background:var(--ink-2)}
+.tracks{border-top:1px solid var(--line)}
+.track{display:grid;grid-template-columns:56px minmax(140px,220px) 1fr 64px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ring{width:52px;height:52px;position:relative;border:0;background:none;color:var(--paper);cursor:pointer}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:1.5}
+.ring .bg{stroke:rgba(236,235,230,.22)}
+.ring .fg{stroke:var(--light);stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .25s linear}
+.ring i{position:absolute;inset:0;display:grid;place-items:center}
+.ring i::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-block:7px solid transparent;margin-left:3px}
+.track.playing .ring i::before{width:10px;height:12px;border:0;margin:0;border-inline:3.5px solid currentColor;box-sizing:border-box}
+.t-name{font:400 15px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.t-sub{font:italic 300 15px/1.4 var(--serif);color:var(--muted);margin-top:4px}
+.wave{width:100%;height:46px;display:block}
+.t-time{font:400 11px var(--sans);letter-spacing:.1em;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.track:hover .t-name,.track.playing .t-name{color:var(--light)}
+.note{margin-top:36px;max-width:680px;font:italic 200 20px/1.5 var(--serif);color:#cfcdc7}
+.note b{font:400 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;color:var(--muted);display:block;margin-bottom:8px}
+
+/* VIDEO / LIVE IMAGE BAND */
+.band{position:relative}
+.band .pic{position:relative;height:clamp(320px,56vw,720px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.band .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ink-2),transparent 18%,transparent 75%,var(--ink))}
+.band blockquote{max-width:1200px;margin:0 auto;padding:clamp(28px,4vw,48px) var(--pad) 0;font:200 clamp(22px,3vw,40px)/1.25 var(--serif);text-align:center}
+
+/* LIVE */
+.live .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(40px,7vw,110px)}
+.dates li{list-style:none}
+.dates a,.dates .row{color:inherit;text-decoration:none;display:grid;grid-template-columns:120px 1fr auto 86px;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.dates li:first-child{border-top:1px solid var(--line)}
+.d{font:400 13px var(--sans);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--light)}
+.c{font:400 14px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.v{font:italic 300 16px var(--serif);color:var(--muted)}
+.tix{font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:right;transition:color .2s}
+.dates a:hover .tix{color:var(--light)}
+.dates a:hover .c{color:var(--light)}
+details{margin-top:32px}
+summary{cursor:pointer;list-style:none;font:400 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+summary::after{content:" +"}
+details[open] summary::after{content:" –"}
+.past{margin-top:18px;columns:2;column-gap:32px;font-size:13px;color:var(--muted)}
+.past span{display:block;break-inside:avoid;padding:3px 0}
+.past b{font-weight:400;color:#bdbbb5;font-variant-numeric:tabular-nums;margin-right:8px}
+.live aside p{color:#cfcdc7}
+.live aside p+p{margin-top:1.1em}
+.live aside .hl{border-left:1px solid var(--light);padding-left:20px;margin:32px 0}
+.live aside .hl strong{display:block;font:400 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--light);margin-bottom:8px}
+
+/* DUO */
+.duo{background:var(--ink-2)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
+.person img{aspect-ratio:3/4;object-fit:cover;filter:grayscale(1);margin-bottom:28px;transition:filter .6s}
+.person:hover img{filter:grayscale(.2)}
+.person h3{font:400 18px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.person .inst{font:italic 300 18px var(--serif);color:var(--light);margin:4px 0 18px}
+.person p{color:#cfcdc7;font-size:15px}
+.person p+p{margin-top:1em}
+.person .more{display:inline-block;margin-top:18px;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}
+.person .more:hover{color:var(--paper)}
+
+/* BOOKING */
+.booking{position:relative;overflow:hidden}
+.booking .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(1)}
+.booking .wrap{position:relative}
+.booking .lead{max-width:760px}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 56px}
+.formats span{border:1px solid var(--line);border-radius:30px;padding:9px 16px;font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#cfcdc7}
+.contact{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:48px}
+.contact a{text-decoration:none;font:300 18px var(--sans);letter-spacing:.06em}
+.contact a:hover{color:var(--light)}
+.contact .label{display:block;margin-bottom:10px}
+
+footer a{text-decoration:none}footer a:hover{color:var(--paper)}
+footer{padding:40px var(--pad) 100px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12px;letter-spacing:.1em}
+footer .mark{width:18px;height:18px;opacity:.5}
+
+/* MINI PLAYER */
+.mini{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:30;display:flex;align-items:center;gap:14px;background:rgba(21,21,20,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:60px;padding:8px 22px 8px 8px;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px)}
+.mini.on{transform:translate(-50%,0)}
+.mini .ring{width:40px;height:40px;flex:none}
+.mini .ring circle{stroke-dasharray:113;stroke-dashoffset:113}
+.mini .ring i::before{border-left-width:9px;border-block-width:6px}
+.mini.playing .ring i::before{width:9px;height:10px;border:0;margin:0;border-inline:3px solid currentColor}
+.mini .t{font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.mini .tm{font:400 11px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* NACH OBEN */
+.totop{position:fixed;right:clamp(16px,3vw,32px);bottom:16px;z-index:31;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(21,21,20,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--paper);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .4s,transform .4s,border-color .3s,bottom .45s cubic-bezier(.2,.8,.2,1)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--light);color:var(--light)}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.veil{position:fixed;inset:0;z-index:50;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.veil.on{opacity:1}
+@media (max-width:860px){.mini.on~.totop{bottom:84px}}
+
+/* von Netlify eingeblendetes "Powered by Netlify"-Badge ausblenden */
+#nl-badge-frame{display:none!important}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero img{animation:none;transform:none}}
+
+@media (max-width:860px){
+  .links{position:fixed;inset:0;height:100dvh;background:#000;flex-direction:column;justify-content:center;gap:34px;display:none}
+  .brand{position:relative;z-index:2}
+  body.menu-open{overflow:hidden}
+  .links.open{display:flex}
+  .links a{font-size:14px}
+  .menu{display:block;position:relative;z-index:2}
+  .hero img{object-position:2% 30%;transform-origin:0 30%}
+  .about .grid,.live .grid,.people{grid-template-columns:1fr}
+  .track{grid-template-columns:52px 1fr 52px;gap:16px}
+  .track .wave{grid-column:1/-1;order:4;height:34px}
+  .dates a,.dates .row{grid-template-columns:86px 1fr auto;row-gap:2px}
+  .dates .v{grid-column:2}
+  .dates .tix{grid-column:3;grid-row:1}
+  .past{columns:1}
+  .contact{grid-template-columns:1fr;gap:28px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0zM29.7 48.4a33.4 33.4 0 1 0 66.8 0a33.4 33.4 0 1 0-66.8 0z"/></svg>PARS MOMENTUM</a>
+  <div class="links" id="links">
+    <a href="#about"><span lang="en">About</span><span lang="de">Über</span></a>
+    <a href="#music"><span lang="en">Music</span><span lang="de">Musik</span></a>
+    <a href="#live">Live</a>
+    <a href="#duo">Duo</a>
+    <a href="#booking">Booking</a>
+    <button class="lang" id="lang" aria-label="Sprache wechseln"><span lang="en">DE</span><span lang="de">EN</span></button>
+  </div>
+  <button class="menu" id="menu">MENU</button>
+</nav>
+
+<header class="hero" id="top">
+  <img src="assets/img/duo-1.jpg" alt="Christof Unterberger and Christian Heidenbauer">
+  <div class="hero-inner">
+    <p class="label"><span lang="en">Cello &amp; Guitar Duo · Austria</span><span lang="de">Cello &amp; Gitarre · Österreich</span></p>
+    <h1>Pars<br>Momentum</h1>
+    <p class="tag"><span lang="en">In the moment of the present.</span><span lang="de">Im Augenblick des Moments.</span></p>
+    <div class="row">
+      <button class="cta" data-play="0"><span lang="en">Listen</span><span lang="de">Reinhören</span> &nbsp;▸</button>
+      <a class="cta ghost" href="#live"><span lang="en">Upcoming shows</span><span lang="de">Konzerte</span> →</a>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="label"><span lang="en">About</span><span lang="de">Über uns</span></p>
+      <p class="lead" style="margin:22px 0 32px">
+        <span lang="en">Two musicians, one unique sonic cosmos.</span>
+        <span lang="de">Zwei Musiker, ein einzigartiger Klangkosmos.</span>
+      </p>
+      <div class="body">
+        <p lang="en">With guitar and cello, Christian Heidenbauer and Christof Unterberger blend minimal music, neoclassical influences, electronic textures and acoustic elements into a captivating sound journey — versatile, experimental, interactive, and pure emotion.</p>
+        <p lang="de">Mit Gitarre und Cello verbinden Christian Heidenbauer und Christof Unterberger Minimal Music, Neoklassik sowie elektronische und akustische Elemente zu einer fesselnden Klangreise – vielseitig, experimentell, interaktiv und pures Gefühl.</p>
+        <p lang="en">An electric guitar played with a sponge and a violin bow, a cello processed through guitar pedals, a nylon guitar transformed into a synthesizer. But their secret sauce is improvisation — some pieces are born on stage.</p>
+        <p lang="de">E-Gitarre mit Schwamm und Geigenbogen, ein Cello durch Gitarren-Effektpedale, eine Nylongitarre als Synthesizer. Ihre Secret Sauce ist aber die Improvisation – manche Stücke entstehen direkt auf der Bühne.</p>
+      </div>
+      <div class="motto"><span class="label">Pars Momentum</span><em><span lang="en">in the moment of the present</span><span lang="de">im Augenblick des Moments</span></em></div>
+    </div>
+    <figure class="reveal">
+      <img src="assets/img/duo-2.jpg" alt="Christof Unterberger with cello" loading="lazy">
+      <figcaption>PHOTO © DANIEL DOMIG</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="music" id="music">
+  <div class="wrap">
+    <p class="label"><span lang="en">Listen</span><span lang="de">Hörbeispiele</span></p>
+    <h2><span lang="en">Music</span><span lang="de">Musik</span></h2>
+    <div class="tracks" id="tracks"></div>
+    <p class="note reveal"><b>Eden</b>
+      <span lang="en">“Eden” was composed for one of the very first live sessions — before Pars Momentum even officially existed. The piece was, in a way, born on stage.</span>
+      <span lang="de">„Eden“ entstand für eine der allerersten Live-Sessions – noch bevor es Pars Momentum offiziell gab. Das Stück wurde gewissermaßen auf der Bühne geboren.</span>
+    </p>
+  </div>
+</section>
+
+<div class="band">
+  <div class="pic"><img src="assets/img/stage-2.jpg" alt="Pars Momentum live on stage beneath a light installation" loading="lazy"></div>
+  <blockquote class="reveal">
+    <span lang="en">Fragile beauty, playful lightness and cinematic sound storms — a cinema for the ears.</span>
+    <span lang="de">Zerbrechliche Schönheit, verspielte Leichtigkeit und filmische Klangstürme – Kino für die Ohren.</span>
+  </blockquote>
+</div>
+
+<section class="live" id="live">
+  <div class="wrap grid">
+    <div>
+      <p class="label">Live</p>
+      <h2><span lang="en">Upcoming shows</span><span lang="de">Kommende Konzerte</span></h2>
+      <ul class="dates">
+        <li><a href="https://schoenkonferenz.org/" target="_blank" rel="noopener"><span class="d">16.04.2027</span><span class="c">Augsburg</span><span class="v">SCHØN Konferenz</span><span class="tix">Tickets ↗</span></a></li>
+        <li><a href="https://schoenkonferenz.org/" target="_blank" rel="noopener"><span class="d">17.04.2027</span><span class="c">Augsburg</span><span class="v">SCHØN Konferenz</span><span class="tix">Tickets ↗</span></a></li>
+        <li><a href="https://schoenkonferenz.org/" target="_blank" rel="noopener"><span class="d">18.04.2027</span><span class="c">Augsburg</span><span class="v">SCHØN Konferenz</span><span class="tix">Tickets ↗</span></a></li>
+      </ul>
+      <details>
+        <summary><span lang="en">Past shows</span><span lang="de">Vergangene Konzerte</span></summary>
+        <div class="past">
+          <span><b>06.12.26</b>München, Pasinger Fabrik</span>
+          <span><b>21.11.26</b>Regensburg, marinaforum</span>
+          <span><b>20.11.26</b>Würzburg, Vineyard Center</span>
+          <span><b>19.11.26</b>Karlsruhe, ICF</span>
+          <span><b>18.11.26</b>Düsseldorf, Treffpunkt Leben</span>
+          <span><b>13.11.26</b>Trier, Europahalle</span>
+          <span><b>12.11.26</b>Mannheim | Frankenthal, Congressforum</span>
+          <span><b>17.10.26</b>Freiburg, Paulussaal</span>
+          <span><b>16.10.26</b>Stuttgart | Fellbach, Schwabenlandhalle</span>
+          <span><b>15.10.26</b>Augsburg, P7</span>
+          <span><b>19.–21.06.26</b>Augsburg, Kongress am Park</span>
+          <span><b>29.09.25</b>Vienna, JP2 Center</span>
+          <span><b>15.08.25</b>Wieselburg, Alte Fabrik</span>
+          <span><b>30.06.25</b>Vienna, Schottenkirche</span>
+          <span><b>29.06.25</b>Vienna, Palais Berg</span>
+          <span><b>28.06.25</b>Cologne, Ritzenhoefer &amp; Company</span>
+          <span><b>07.–08.06.25</b>Augsburg, Kongress am Park</span>
+          <span><b>29.05.25</b>Biel/Bienne</span>
+          <span><b>23.05.25</b>Vienna, Schottenkirche</span>
+          <span><b>03.04.25</b>Salzburg, K6 Saal</span>
+          <span><b>30.03.25</b>Halle (Saale), Lichthaus</span>
+          <span><b>29.03.25</b>Bad Arolsen, BAC Theater</span>
+          <span><b>28.03.25</b>Fürstenwald</span>
+          <span><b>09.03.25</b>Vienna</span>
+          <span><b>08.03.25</b>Maria Lanzendorf, Festsaal</span>
+        </div>
+      </details>
+    </div>
+    <aside class="reveal">
+      <img src="assets/img/live-cube.jpg" alt="Light cube above the stage" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;margin-bottom:32px">
+      <p lang="en">Through experimental playing techniques, loops, effect pedals and electronic sounds, the duo builds a repertoire of originals and interpretations of Samuel Barber, Astor Piazzolla, Nils Frahm and Pat Metheny.</p>
+      <p lang="de">Mit experimentellen Spieltechniken, Loops, Effektpedalen und elektronischen Klängen spielt das Duo Eigenkompositionen und Interpretationen von Samuel Barber, Astor Piazzolla, Nils Frahm und Pat Metheny.</p>
+      <div class="hl">
+        <strong>Momentum Resonance</strong>
+        <p lang="en">An improvised piece created together with the audience: one instrument on stage becomes playable by everyone in the room at once.</p>
+        <p lang="de">Ein improvisiertes Stück, das gemeinsam mit dem Publikum entsteht: Ein Instrument auf der Bühne wird für alle im Saal gleichzeitig spielbar.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="duo" id="duo">
+  <div class="wrap">
+    <p class="label">Duo</p>
+    <h2><span lang="en">Two artists</span><span lang="de">Zwei Musiker</span></h2>
+    <div class="people">
+      <article class="person reveal">
+        <img src="assets/img/christian.jpg" alt="Christian Heidenbauer" loading="lazy">
+        <h3>Christian Heidenbauer</h3>
+        <p class="inst"><span lang="en">Guitars</span><span lang="de">Gitarren</span></p>
+        <p lang="en">Vienna-based guitarist and producer, studied popular music guitar at the University of Music and Performing Arts Vienna. Sideman on stages such as the Elbphilharmonie and Lanxess Arena; over 200 concerts with Michael Patrick Kelly since 2012.</p>
+        <p lang="de">Gitarrist und Produzent aus Wien, Studium Popularmusik-Gitarre an der mdw. Als Sideman u.a. in der Elbphilharmonie und Lanxess Arena; seit 2012 über 200 Konzerte mit Michael Patrick Kelly.</p>
+        <p lang="en">Part of Arthelps’ <em>Resistruments</em> project in Ukraine — winner of a 2024 Webby Award.</p>
+        <p lang="de">Mitwirkung an Arthelps’ <em>Resistruments</em>-Projekt in der Ukraine – ausgezeichnet u.a. mit dem Webby Award 2024.</p>
+        <a class="more" href="https://www.christianheidenbauer.com/" target="_blank" rel="noopener">christianheidenbauer.com ↗</a>
+      </article>
+      <article class="person reveal">
+        <img src="assets/img/christof.jpg" alt="Christof Unterberger" loading="lazy">
+        <h3>Christof Unterberger</h3>
+        <p class="inst">Cello</p>
+        <p lang="en">Born in Bregenz, trained at the Graz Conservatory and the Conservatoire National Supérieur de Musique in Paris (Klaus Heitz, Philippe Muller). Performances with Plácido Domingo, Soap&nbsp;&amp;&nbsp;Skin, Kenny Werner, Sarah Brightman, André Heller and many more.</p>
+        <p lang="de">Geboren in Bregenz, Ausbildung am Konservatorium Graz und am Conservatoire National Supérieur de Musique in Paris (Klaus Heitz, Philippe Muller). Auftritte mit Plácido Domingo, Soap&nbsp;&amp;&nbsp;Skin, Kenny Werner, Sarah Brightman, André Heller u.v.m.</p>
+        <p lang="en">Composing film music since 2006 — including contributions to Danny Boyle’s <em>Steve Jobs</em>. Vienna Film Music Award, Moondance Columbine Award.</p>
+        <p lang="de">Seit 2006 Filmkomponist – u.a. Beiträge zu Danny Boyles <em>Steve Jobs</em>. Vienna Film Music Award, Moondance Columbine Award.</p>
+        <a class="more" href="https://www.thefilmscore.com/" target="_blank" rel="noopener">thefilmscore.com ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <img class="bg" src="assets/img/booking.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <p class="label">Booking</p>
+    <h2><span lang="en">Book the duo</span><span lang="de">Duo buchen</span></h2>
+    <p class="lead">
+      <span lang="en">A concert experience or a bespoke, curated performance — a two-man orchestra for exclusive moments of sound.</span>
+      <span lang="de">Ob Konzerterlebnis oder maßgeschneiderte Performance – ein Zwei-Mann-Orchester für exklusive Klangmomente.</span>
+    </p>
+    <div class="formats">
+      <span lang="en">Concert</span><span lang="de">Konzert</span>
+      <span lang="en">Corporate event</span><span lang="de">Firmenevent</span>
+      <span lang="en">Literary reading</span><span lang="de">Lesung</span>
+      <span lang="en">Sound installation</span><span lang="de">Klanginstallation</span>
+      <span>Vernissage</span>
+      <span lang="en">Exhibition</span><span lang="de">Ausstellung</span>
+      <span lang="en">Immersive sound concept</span><span lang="de">Immersives Klangkonzept</span>
+    </div>
+    <div class="contact">
+      <div><span class="label">E-Mail</span><a href="mailto:contact@christianheidenbauer.com">contact@christianheidenbauer.com</a></div>
+      <div><span class="label">Instagram</span><a href="https://instagram.com/pars.momentum/" target="_blank" rel="noopener">@pars.momentum</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 PARS MOMENTUM</span>
+  <svg class="mark foot" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0zM29.7 48.4a33.4 33.4 0 1 0 66.8 0a33.4 33.4 0 1 0-66.8 0z"/></svg>
+  <span><a href="impressum.html"><span lang="en">Imprint</span><span lang="de">Impressum</span></a> · <a href="datenschutz.html"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a></span>
+</footer>
+
+<div class="mini" id="mini">
+  <button class="ring" id="miniBtn" aria-label="Play/Pause"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg><i></i></button>
+  <span class="t" id="miniT"></span>
+  <span class="tm" id="miniTm"></span>
+</div>
+
+<button class="totop" id="totop" aria-label="Nach oben / Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="veil" id="veil" aria-hidden="true"></div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+const TRACKS=[
+  {id:'the-veil',name:'The Veil',sub:{en:'ambient · cello & guitar',de:'Ambient · Cello & Gitarre'}},
+  {id:'lighthouse',name:'Lighthouse',sub:{en:'neoclassical',de:'Neoklassik'}},
+  {id:'eden',name:'Eden',sub:{en:'live improvisation · Eden Fest',de:'Live-Improvisation · Eden Fest'}},
+  {id:'shimmer',name:'Shimmer',sub:{en:'downbeat electronica',de:'Downbeat Electronica'}},
+];
+const $=s=>document.querySelector(s), audio=$('#audio');
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+let cur=-1, peaks={};
+
+// language
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;try{localStorage.pmLang=l}catch(e){}};
+try{if(localStorage.pmLang)setLang(localStorage.pmLang)}catch(e){}
+$('#lang').onclick=()=>setLang(document.documentElement.dataset.lang==='en'?'de':'en');
+
+// nach oben: kurze Strecke sanft scrollen, lange Strecke ueber Schwarz blenden
+const totop=$('#totop'), veil=$('#veil');
+addEventListener('scroll',()=>totop.classList.toggle('on',scrollY>innerHeight*.8),{passive:true});
+totop.onclick=()=>{
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(scrollY<=innerHeight*1.5&&!reduce){scrollTo({top:0,behavior:'smooth'});return}
+  const jump=()=>scrollTo({top:0,behavior:'instant'});
+  if(reduce){jump();return}
+  veil.classList.add('on');
+  setTimeout(()=>{jump();requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.remove('on')))},260);
+};
+
+// nav
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>40),{passive:true});
+const setMenu=o=>{$('#links').classList.toggle('open',o);document.body.classList.toggle('menu-open',o);$('#menu').textContent=o?'CLOSE':'MENU'};
+$('#menu').onclick=()=>setMenu(!$('#links').classList.contains('open'));
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+// tracks
+const list=$('#tracks');
+TRACKS.forEach((t,i)=>{
+  const el=document.createElement('div');el.className='track reveal';el.dataset.i=i;
+  el.innerHTML=`<button class="ring" aria-label="Play ${t.name}"><svg viewBox="0 0 52 52"><circle class="bg" cx="26" cy="26" r="25"/><circle class="fg" cx="26" cy="26" r="25"/></svg><i></i></button>
+  <div><div class="t-name">${t.name}</div><div class="t-sub"><span lang="en">${t.sub.en}</span><span lang="de">${t.sub.de}</span></div></div>
+  <canvas class="wave"></canvas><div class="t-time">0:00</div>`;
+  el.querySelector('.ring').onclick=e=>{e.stopPropagation();toggle(i)};
+  el.querySelector('.wave').onclick=e=>{e.stopPropagation();const r=e.target.getBoundingClientRect();toggle(i,(e.clientX-r.left)/r.width)};
+  el.onclick=()=>toggle(i);
+  list.appendChild(el);t.el=el;
+});
+document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{toggle(+b.dataset.play);$('#music').scrollIntoView()});
+
+function draw(i){
+  const t=TRACKS[i],c=t.el.querySelector('canvas'),p=peaks[t.id];if(!p)return;
+  const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;
+  const x=c.getContext('2d');x.scale(dpr,dpr);
+  const n=Math.min(p.peaks.length,Math.floor(w/4)),bw=w/n,prog=i===cur&&audio.duration?audio.currentTime/audio.duration:0;
+  for(let k=0;k<n;k++){
+    const v=p.peaks[Math.floor(k*p.peaks.length/n)],bh=Math.max(2,v*h*.92);
+    x.fillStyle=k/n<prog?'#e6c98f':'rgba(236,235,230,.28)';
+    x.fillRect(k*bw+bw*.2,(h-bh)/2,Math.max(1,bw*.5),bh);
+  }
+}
+fetch('assets/audio/peaks.json').then(r=>r.json()).then(d=>{peaks=d;TRACKS.forEach((t,i)=>{t.el.querySelector('.t-time').textContent=fmt(d[t.id].dur);draw(i)})});
+addEventListener('resize',()=>TRACKS.forEach((_,i)=>draw(i)));
+
+function toggle(i,seek){
+  if(i!==cur){
+    if(cur>=0)TRACKS[cur].el.classList.remove('playing'),setRing(TRACKS[cur].el.querySelector('.fg'),0,157),draw(cur);
+    cur=i;audio.src='assets/audio/'+TRACKS[i].id+'.m4a';$('#miniT').textContent=TRACKS[i].name;
+    audio.play().then(()=>{if(seek!=null)audio.currentTime=seek*audio.duration});
+  }else if(seek!=null&&audio.duration){audio.currentTime=seek*audio.duration;audio.play()}
+  else audio.paused?audio.play():audio.pause();
+}
+const setRing=(c,f,L)=>c.style.strokeDashoffset=L*(1-f);
+audio.onplay=audio.onpause=()=>{const on=!audio.paused;TRACKS[cur].el.classList.toggle('playing',on);$('#mini').classList.toggle('playing',on);$('#mini').classList.add('on')};
+audio.ontimeupdate=()=>{
+  const f=audio.duration?audio.currentTime/audio.duration:0,t=TRACKS[cur];
+  setRing(t.el.querySelector('.fg'),f,157);setRing($('#mini .fg'),f,113);
+  t.el.querySelector('.t-time').textContent=fmt(audio.currentTime);
+  $('#miniTm').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);draw(cur);
+};
+audio.onended=()=>toggle((cur+1)%TRACKS.length);
+$('#miniBtn').onclick=()=>toggle(cur);
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

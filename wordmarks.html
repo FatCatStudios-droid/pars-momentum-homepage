@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schriftzug-Entwürfe</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0b;--paper:#ecebe6;--muted:#9b9a94;--line:rgba(236,235,230,.12);--light:#e6c98f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:300 15px/1.6 Montserrat,sans-serif;padding:56px clamp(16px,5vw,72px) 120px}
+.intro{max-width:760px;margin-bottom:64px}
+.intro h1{font:300 13px Montserrat;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.intro p{font:italic 300 22px/1.45 "Cormorant Garamond",serif}
+.v{border-top:1px solid var(--line);padding:56px 0 64px}
+.head{display:flex;gap:18px;align-items:baseline;margin-bottom:8px}
+.head b{font:400 11px Montserrat;letter-spacing:.3em;color:var(--light)}
+.head h2{font:400 14px Montserrat;letter-spacing:.24em;text-transform:uppercase}
+.why{color:var(--muted);max-width:640px;margin-bottom:36px}
+.stage{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.box{display:grid;place-items:center;min-height:320px;padding:40px 24px;overflow:hidden}
+.dark{background:#151514}
+.lightbg{background:var(--paper);color:var(--ink)}
+.photo{background:url(assets/img/duo-1.jpg) center 30%/cover;position:relative;color:var(--paper)}
+.photo::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.photo>*{position:relative}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.side .box{min-height:153px}
+.nav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:#151514;padding:16px 24px;min-height:0;font:400 10px Montserrat;letter-spacing:.24em;color:var(--muted)}
+@media(max-width:800px){.stage{grid-template-columns:1fr}}
+
+/* ---------- Wortmarke ----------
+   Montserrat-Metrik (line-height 1): Versal-Oberkante bei .1585em, Grundlinie bei .8585em.
+   Daraus: Ring reicht exakt von Oberkante PARS bis Grundlinie MOMENTUM. */
+.L{--p:1em;--m:1em;--g:.12em;--pls:0em;--mls:.16em;--pw:300;--gap:.42em;
+   display:inline-flex;align-items:flex-start;gap:var(--gap);line-height:1;white-space:nowrap}
+.L .ring{flex:none;width:calc(.8415*var(--p) + var(--g) + .8585*var(--m));height:calc(.8415*var(--p) + var(--g) + .8585*var(--m));margin-top:calc(.1585*var(--p))}
+.L .ring svg{display:block;width:100%;height:100%;fill:currentColor}
+.L .stack{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g)}
+.L .p{font:var(--pw) var(--p)/1 Montserrat;letter-spacing:var(--pls);margin-left:-.04em}
+.L .m{font:300 var(--m)/1 Montserrat;letter-spacing:var(--mls);margin-right:calc(-1*var(--mls))}
+/* einzeilig */
+.L.one{align-items:baseline;gap:0}
+.L.one .ring{width:.7em;height:.7em;margin:0 .5em 0 0;align-self:baseline}
+.L.one .stack{flex-direction:row;align-items:baseline;gap:.5em}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="logo" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0zM29.7 48.4a33.4 33.4 0 1 0 66.8 0a33.4 33.4 0 1 0-66.8 0z"/></symbol>
+</defs></svg>
+
+<div class="intro">
+  <h1>Pars Momentum · Schriftzug, Runde 2</h1>
+  <p>Schrift aus Variante D, PARS eng gesetzt, MOMENTUM weit. Euer Ring bleibt unverändert und spannt exakt von der Oberkante von PARS bis zur Grundlinie von MOMENTUM.</p>
+</div>
+
+<template id="t"><span class="L"><span class="ring"><svg><use href="#logo"/></svg></span><span class="stack"><span class="p">PARS</span><span class="m">MOMENTUM</span></span></span></template>
+
+<section class="v" data-sizes="54,28,28,14" data-style="">
+  <div class="head"><b>D1</b><h2>Eng über weit</h2></div>
+  <p class="why">PARS ohne Sperrung, MOMENTUM luftig gesperrt, gleiche Größe und Strichstärke. Der Kontrast entsteht nur durch den Rhythmus – sehr ruhig, sehr nah am Flyer.</p>
+</section>
+
+<section class="v" data-sizes="54,28,28,14" data-style="--pw:400;--pls:-.01em">
+  <div class="head"><b>D2</b><h2>Eng &amp; kräftiger</h2></div>
+  <p class="why">Wie D1, aber PARS eine Stufe kräftiger (Regular statt Light) und minimal unterschnitten. PARS wird zum Anker, MOMENTUM schwingt aus. Hält auch klein und auf Fotos besser.</p>
+</section>
+
+<section class="v" data-sizes="36,19,19,10" data-style="--mls:.2em" data-fit="1">
+  <div class="head"><b>D3</b><h2>Gleiche Breite</h2></div>
+  <p class="why">PARS eng, aber so groß skaliert, dass es genau so breit ist wie MOMENTUM. Ein kompakter Block mit Plakat-Wirkung – stark für Flyer, CD und Instagram-Avatar, als Website-Logo eher zu wuchtig.</p>
+</section>
+
+<section class="v" data-sizes="40,22,22,14" data-style="--pw:400;--pls:-.01em" data-one="1">
+  <div class="head"><b>D4</b><h2>Einzeilig</h2></div>
+  <p class="why">Dieselbe Logik in einer Zeile: Ring, PARS eng und kräftig, MOMENTUM weit. Gedacht als Begleiter zu D1/D2 – für die Navigation, das Handy und schmale Formate.</p>
+</section>
+
+<script>
+const T=document.getElementById('t').innerHTML;
+document.querySelectorAll('section.v').forEach(s=>{
+  const [a,b,c,n]=s.dataset.sizes.split(','),st=s.dataset.style,one=s.dataset.one?' one':'';
+  const mk=sz=>`<span style="font-size:${sz}px;display:inline-flex">${T.replace('class="L"',`class="L${one}" style="${st}"`)}</span>`;
+  s.insertAdjacentHTML('beforeend',`
+  <div class="stage">
+    <div class="box dark">${mk(a)}</div>
+    <div class="side"><div class="box photo">${mk(b)}</div><div class="box lightbg">${mk(c)}</div></div>
+    <div class="box nav"><span style="color:var(--paper)">${mk(n)}</span><span>ABOUT &nbsp; MUSIC &nbsp; LIVE &nbsp; BOOKING</span></div>
+  </div>`);
+});
+// D3: PARS so skalieren, dass es exakt so breit ist wie MOMENTUM
+document.fonts.ready.then(()=>document.querySelectorAll('[data-fit] .L').forEach(L=>{
+  const p=L.querySelector('.p'),m=L.querySelector('.m');
+  const mw=m.getBoundingClientRect().width-parseFloat(getComputedStyle(m).letterSpacing);
+  L.style.setProperty('--p',(mw/p.getBoundingClientRect().width).toFixed(3)+'em');
+}));
+</script>
+</body>
+</html>
